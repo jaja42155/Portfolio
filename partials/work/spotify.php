@@ -1,0 +1,41 @@
+<section id="spotify" class="sticky top-0 z-0 project-section grid grid-cols-[80px_1fr_80px] min-h-screen bg-[#2DB37B]">
+
+    <nav>
+        <div id="navBarre" class="px-5 py-4">
+            <div class="pt-5 flex flex-col items-center gap-5">
+
+                <img id="In" src="../asset/Images/lnn-noir.svg" class="size-7" alt="LinkedIn">
+
+                <div class="w-0.5 h-[120px] bg-black rounded-full"></div>
+
+            </div>
+        </div>
+    </nav>
+
+    <div id="spotifyFrame" class="min-h-screen w-full pt-3 rounded-[40px] bg-[#090A0B] flex flex-col items-center justify-center text-white overflow-hidden">
+
+        <div id="spotify3d" class="w-full h-[60vh]"></div>
+
+        <h2 class="italiana-regular text-5xl md:text-8xl">
+            Music Player.
+        </h2>
+
+        <p class="text-xs tracking-widest mt-8 mb-8">
+            SCROLL TO DISCOVER
+        </p>
+
+    </div>
+
+</section>
+
+<div class="h-[40vh] pointer-events-none"></div>
+
+<section id="spotifyPresentation" class="relative z-20 bg-[#2DB37B] rounded-t-[40px]">
+
+    <div id="vinylScene">
+
+        <div id="vinyl3d"></div>
+
+    </div>
+
+</section>

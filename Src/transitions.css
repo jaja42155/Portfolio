@@ -1,0 +1,74 @@
+#spotify {
+    position: sticky;
+    top: 0;
+    isolation: isolate;
+    background: #090A0B;
+}
+
+#spotify::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #2DB37B;
+    z-index: -1;
+}
+
+@supports (animation-timeline: view()) {
+
+    #menu {
+        view-timeline: --menu;
+    }
+
+    #menuText {
+        animation: menuUp linear both;
+        animation-timeline: --menu;
+        animation-range: exit 0% exit 100%;
+    }
+
+    #spotify {
+        view-timeline: --spotify;
+    }
+
+    #spotify::before {
+        animation: backgroundGrow linear both;
+        animation-timeline: --spotify;
+        animation-range: entry 0% entry 100%;
+    }
+
+    #spotifyFrame {
+        animation: frameGrow linear both;
+        animation-timeline: --spotify;
+        animation-range: entry 0% entry 100%;
+    }
+
+}
+
+@keyframes menuUp {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+@keyframes backgroundGrow {
+    from {
+        transform: scaleX(0.6);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes frameGrow {
+    from {
+        transform: scale(0.6);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}

@@ -1,0 +1,78 @@
+#projectMenu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 100vh;
+    z-index: 10;
+    display: none;
+    background: transparent;
+}
+
+#projectMenu.visible {
+    display: block;
+}
+
+#projectMenu.open {
+    width: 530px;
+}
+
+.project-menu-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.project-menu-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 450px;
+    height: 100%;
+    padding: 40px 15px;
+    background: transparent;
+    color: #090A0B;
+    display: none;
+}
+
+#projectMenu.visible.open .project-menu-panel {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    z-index: 100;
+}
+
+.project-section {
+    grid-template-columns: 80px minmax(0, 1fr) 80px;
+    transition: grid-template-columns 0.6s ease;
+}
+
+body.menu-open .project-section {
+    grid-template-columns: 80px minmax(0, 1fr) 530px;
+}
+
+.project-menu-panel a {
+    transition: opacity 0.3s;
+}
+
+.project-menu-panel a:hover {
+    opacity: 0.5;
+}
+
+#navBarre {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#navBarre.visible {
+    opacity: 1;
+    visibility: visible;
+}
