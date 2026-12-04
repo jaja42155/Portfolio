@@ -30,11 +30,11 @@
 
 <div class="h-[40vh] pointer-events-none"></div>
 
-<section id="spotifyPresentation" class="relative z-20 bg-[#2DB37B] rounded-t-[40px]">
+<section id="spotifyPresentation" class="relative z-20 bg-[#2DB37B] rounded-t-[40px] shadow-[0_-10px_30px_rgba(0,0,0,0.25)]">
 
-    <div id="vinylScene">
+    <div id="vinylScene" class="sticky top-0 h-screen w-full rounded-t-[40px] overflow-hidden">
 
-        <div id="vinyl3d"></div>
+        <div id="vinyl3d" class="w-full h-full"></div>
 
     </div>
 

@@ -31,6 +31,8 @@
 
     <?php require_once '../partials/work/spotify.php'; ?>
 
+    <?php require_once '../partials/work/destination.php'; ?>
+
     <?php require_once '../partials/work/sidebar.php'; ?>
 
     <script type="module" src="../script/spotify3d.js"></script>

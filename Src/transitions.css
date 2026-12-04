@@ -72,3 +72,43 @@
         transform: scale(1);
     }
 }
+
+#destination {
+    view-timeline-name: --destination-scroll;
+    view-timeline-axis: block;
+}
+
+#cloudLayer,
+#cloudLayer2 {
+    animation: cloudFall auto ease-in-out both;
+    animation-timeline: --destination-scroll;
+    animation-range: contain 0% contain 100%;
+}
+
+@keyframes cloudFall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-200vh);
+    }
+}
+
+#destinationText {
+    animation: destinationTitle auto linear both;
+    animation-timeline: --destination-scroll;
+    animation-range: contain 0% contain 25%;
+}
+
+@keyframes destinationTitle {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-300px);
+        opacity: 0;
+    }
+}
