@@ -4,10 +4,9 @@
 
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_15%,rgba(255,255,255,0.65),transparent_55%)]"></div>
 
-        <div id="cloudLayer" class="absolute inset-0 bg-[url('../asset/Images/Destination/cloud.png')] bg-cover bg-center bg-no-repeat"></div>
+        <div id="cloudLayer" class="absolute inset-0 bg-[url('../asset/Images/cloud-v2.png')] bg-contain bg-center bg-no-repeat"></div>
 
-        <div id="cloudLayer2" class="absolute top-full left-0 w-full h-full bg-[url('../asset/Images/Destination/cloud.png')] bg-cover bg-center bg-no-repeat"></div>
-
+        <div id="cloudLayer2" class="absolute top-full left-0 w-full h-full bg-[url('../asset/Images/cloud-v2.png')] bg-contain bg-center bg-no-repeat"></div>
         <div id="destinationText" class="relative z-10 h-full flex flex-col items-center justify-center text-[#203D52]">
 
             <p class="text-sm tracking-widest mb-8">

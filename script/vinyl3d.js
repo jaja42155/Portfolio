@@ -4,11 +4,22 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { manageScene } from './sceneVisibility.js';
 
+const shadowOpacity = 0.45;
+const shadowOffsetX = 0.15;
+const shadowOffsetY = -0.22;
+const shadowSize = 1.35;
+const shadowBlur = 25;
+const shadowGap = 0.15;
+const numberOfTurns = 2;
+const firstAppearance = 0.15;
+const appearanceDuration = 0.20;
+const maxPixelRatio = 1.25;
+
 const container = document.getElementById('vinyl3d');
 const presentation = document.getElementById('spotifyPresentation');
 const vinylScene = document.getElementById('vinylScene');
 
-if (presentation && vinylScene) {
+if (container && presentation && vinylScene) {
     manageScene(container, ['#destination', '#destinationPresentation'], function (ready) {
         const scene = new THREE.Scene();
         scene.background = new THREE.Color('#2DB37B');
@@ -21,7 +32,7 @@ if (presentation && vinylScene) {
             alpha: true
         });
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
         renderer.transmissionResolutionScale = 0.75;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1;
@@ -83,10 +94,15 @@ if (presentation && vinylScene) {
         let discShadow;
         let shadowDepth = 0;
 
-        const shadowOpacity = 0.45;
         const shadowPosition = new THREE.Vector3();
 
-        function createShadow(object, rectangular = false) {
+        const shadowTextures = new Map();
+
+        function getShadowTexture(rectangular) {
+
+            if (shadowTextures.has(rectangular)) {
+                return shadowTextures.get(rectangular);
+            }
 
             const canvas = document.createElement('canvas');
             canvas.width = 512;
@@ -96,7 +112,7 @@ if (presentation && vinylScene) {
 
             if (rectangular) {
 
-                context.filter = 'blur(25px)';
+                context.filter = `blur(${shadowBlur}px)`;
                 context.fillStyle = 'rgba(0, 0, 0, 0.8)';
                 context.beginPath();
                 context.roundRect(64, 64, 384, 384, 35);
@@ -119,6 +135,15 @@ if (presentation && vinylScene) {
             }
 
             const texture = new THREE.CanvasTexture(canvas);
+            shadowTextures.set(rectangular, texture);
+            return texture;
+
+        }
+
+        function createShadow(object, rectangular = false) {
+
+            const texture = getShadowTexture(rectangular);
+            object.updateWorldMatrix(true, true);
             const size = new THREE.Box3().setFromObject(object)
                 .getSize(new THREE.Vector3());
 
@@ -131,7 +156,7 @@ if (presentation && vinylScene) {
             });
 
             const shadow = new THREE.Mesh(
-                new THREE.PlaneGeometry(size.x * 1.35, size.y * 1.35),
+                new THREE.PlaneGeometry(Math.max(0.01, size.x) * shadowSize, Math.max(0.01, size.y) * shadowSize),
                 material
             );
 
@@ -147,12 +172,12 @@ if (presentation && vinylScene) {
             object.getWorldPosition(shadowPosition);
 
             shadow.position.set(
-                shadowPosition.x + 0.15,
-                shadowPosition.y - 0.22,
+                shadowPosition.x + shadowOffsetX,
+                shadowPosition.y + shadowOffsetY,
                 shadowDepth
             );
 
-            shadow.visible = object.visible;
+            shadow.visible = object.visible && appearance > 0.001;
             shadow.scale.setScalar(Math.max(0.001, appearance));
             shadow.material.opacity = shadowOpacity * appearance;
 
@@ -168,7 +193,8 @@ if (presentation && vinylScene) {
 
             const vinyl = model.getObjectByName('Vinyl');
             if (!vinyl) {
-                console.error('Objet Vinyl introuvable.');
+                console.error('Objet Vinyl introuvable dans vinyl.glb.');
+                model.traverse(child => { if (child.isMesh) console.log(child.name); });
                 return;
             }
 
@@ -189,6 +215,7 @@ if (presentation && vinylScene) {
                 if (!glass || !text) {
                     if (glass) glass.visible = false;
                     if (text) text.visible = false;
+                    console.warn('Panneau ignoré : ' + name);
                     return;
                 }
 
@@ -255,7 +282,7 @@ if (presentation && vinylScene) {
 
             compositionBounds = new THREE.Box3().setFromObject(sceneGroup);
 
-            shadowDepth = compositionBounds.min.z - 0.15;
+            shadowDepth = compositionBounds.min.z - shadowGap;
 
             discShadow = createShadow(disc);
             panels.forEach(function (panel) {
@@ -267,7 +294,7 @@ if (presentation && vinylScene) {
             updateShadow(discShadow, disc);
             resize(true);
             update();
-            rotation = progress * Math.PI * 4;
+            rotation = progress * Math.PI * 2 * numberOfTurns;
             ready();
 
             console.log('Vinyle et panneaux chargés !');
@@ -330,16 +357,16 @@ if (presentation && vinylScene) {
         }
 
         function render(delta) {
-            const targetRotation = progress * Math.PI * 4;
+            const targetRotation = progress * Math.PI * 2 * numberOfTurns;
             rotation += (targetRotation - rotation) * (1 - Math.pow(0.92, delta * 60));
             disc.quaternion.setFromAxisAngle(rotationAxis, rotation);
 
             updateShadow(discShadow, disc);
 
-            const duration = Math.min(0.20, 0.80 / Math.max(1, panels.length));
+            const duration = Math.min(appearanceDuration, (0.95 - firstAppearance) / Math.max(1, panels.length));
 
             panels.forEach(function (panel, index) {
-                const start = 0.15 + index * duration;
+                const start = firstAppearance + index * duration;
                 const end = start + duration;
                 const appearance = THREE.MathUtils.smoothstep(progress, start, end);
 

@@ -19,6 +19,12 @@
         <h2 class="italiana-regular text-5xl md:text-8xl">
             Music Player.
         </h2>
+        <a href="https://jalal-spotify.prepa.garage404.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 px-8 py-3 border border-white/40 rounded-full text-sm tracking-widest hover:bg-[#2DB37B] hover:text-black hover:border-[#2DB37B] transition-all duration-300">
+                LIVE DEMO ↗
+        </a>
 
         <p class="text-xs tracking-widest mt-8 mb-8">
             SCROLL TO DISCOVER
